@@ -1,0 +1,195 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+
+    <title>Leo Event Print</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel&family=Cormorant+Garamond&family=Dancing+Script&family=Great+Vibes&family=Lora&family=Montserrat&family=Pacifico&family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111827">
+
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">LEP</div>
+        <div>
+            <h1>Leo Event Print</h1>
+            <p>Impresión fotográfica para eventos</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>¡Bienvenido!</h2>
+            <p>Prepará tus fotografías para imprimir.</p>
+        </section>
+
+        <section class="panel">
+            <h3>Seleccionar fotografías</h3>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+            <button class="btn primary" id="selectPhotos">
+                + Seleccionar fotografías
+            </button>
+<button id="clearSelection" type="button">
+    🧹 Limpiar selección
+</button>
+<button id="selectAll" type="button">
+    ☑️ Seleccionar todas
+    <p id="selectedCount">
+    0 fotografías seleccionadas
+</p>
+</button>
+
+
+            <div id="photoGallery" class="gallery"></div>
+        </section>
+
+        <section class="panel">
+            <h3>Modalidad de impresión</h3>
+
+            <button class="btn option" id="fullPhoto">
+                <span>📷</span>
+                <div>
+                    <strong>Foto completa 10×15</strong>
+                    <small>Fotografía sin marco</small>
+                </div>
+            </button>
+
+            <button class="btn option" id="customFrame">
+                <span>🖼️</span>
+                <div>
+                    <strong>Marco personalizado</strong>
+                    <small>Diseños para cada evento</small>
+                </div>
+            </button>
+        </section>
+
+<section class="panel" id="printPanel">
+    <h3>Vista previa de impresión</h3>
+
+    <div class="preview-container">
+        <div id="printPreview" class="print-preview">
+            <p>Seleccioná una fotografía</p>
+        </div>
+    </div>
+
+    <p id="previewInfo">Formato 10 × 15 cm</p>
+
+
+<div id="frameEditor" class="frame-editor">
+
+    <h3>Marco personalizado</h3>
+
+    <label for="frameInput">Cargar diseño JPG o PNG</label>
+
+    <input type="file" id="frameInput"
+           accept="image/jpeg,image/png">
+
+    <label>Posición horizontal</label>
+    <input type="range" id="frameX"
+           min="0" max="100" value="5">
+
+    <label>Posición vertical</label>
+    <input type="range" id="frameY"
+           min="0" max="100" value="5">
+
+    <label>Ancho de la fotografía</label>
+    <input type="range" id="frameWidth"
+           min="10" max="100" value="90">
+
+    <label>Alto de la fotografía</label>
+    <input type="range" id="frameHeight"
+           min="10" max="100" value="80">
+
+    <button class="btn primary" id="applyFrame" type="button">
+        Aplicar marco
+    </button>
+
+<div class="save-frame-panel">
+
+    <label for="frameName">Nombre del diseño</label>
+
+    <input type="text" id="frameName"
+           placeholder="Ej: XV años de Sofía">
+
+    <button class="btn primary" id="saveFrame" type="button">
+        Guardar marco
+    </button>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+    <button class="btn primary" id="preparePrint">
+        Preparar impresión
+    </button>
+
+<button class="btn option" id="downloadImage">
+    📥 Descargar fotografía terminada
+
+    <button id="printSelected">
+  🖨️ Imprimir fotografías seleccionadas
+</button>
+<div id="printProgress" style="display:none; margin-top:15px;">
+    <p id="progressText">Preparando fotografías...</p>
+
+    <progress id="progressBar" value="0" max="100"
+        style="width:100%; height:18px;">
+    </progress>
+</div>
+<div id="generatedFiles" class="generated-files"></div>
+
+</button>
+
+</section>
+
+        <section class="panel">
+            <h3>Mis diseños guardados</h3>
+            
+<div class="frame-library">
+
+    <h3>Biblioteca de marcos</h3>
+
+    <p>Seleccioná un diseño guardado.</p>
+
+    <div id="savedFrames"></div>
+
+</div>
+
+                <p class="empty">Todavía no hay diseños guardados.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Leo Aquilano – Servicios para Eventos
+    </footer>
+    
+    <script src="./jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

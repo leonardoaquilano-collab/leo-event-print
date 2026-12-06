@@ -1,0 +1,25 @@
+
+{
+    "name": "Leo Event Print",
+    "short_name": "Leo Print",
+    "description": "Aplicación de impresión fotográfica para eventos",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#ffffff",
+    "theme_color": "#111827",
+    "lang": "es-AR",
+    "icons": [
+        {
+            "src": "imagenes/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "imagenes/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
